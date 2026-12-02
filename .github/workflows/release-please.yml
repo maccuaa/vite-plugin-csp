@@ -17,7 +17,7 @@ jobs:
       #     token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
       # Node LTS ships npm 11. The runner's default Node ships npm 10, whose `npx` can't fetch a git
       # dependency pinned to a full commit SHA ("GitFetcher requires an Arborist constructor").
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "lts/*"
       # Fork with `additional-paths` support (googleapis/release-please#2534). Pinned to a commit so that
