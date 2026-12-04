@@ -24,7 +24,7 @@
     "@biomejs/biome": "2.6.9",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@tsconfig/bun": "1.0.12",
     "bun-dts": "0.1.70",
     "publint": "0.3.25",
