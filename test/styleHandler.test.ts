@@ -18,11 +18,11 @@ describe("StyleHandler", () => {
     const handler = new StyleHandler("sha256", config, BunHash, BunFile);
 
     await handler.element(
-      // biome-ignore lint/suspicious/noExplicitAny: minimal mock of the HTMLRewriter Element interface for this test.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- minimal mock of the HTMLRewriter Element interface for this test.
       makeElement({ rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Roboto" }) as any,
     );
     await handler.element(
-      // biome-ignore lint/suspicious/noExplicitAny: minimal mock of the HTMLRewriter Element interface for this test.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- minimal mock of the HTMLRewriter Element interface for this test.
       makeElement({ rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Lato" }) as any,
     );
 
@@ -34,11 +34,11 @@ describe("StyleHandler", () => {
     const handler = new StyleHandler("sha256", config, BunHash, BunFile);
 
     await handler.element(
-      // biome-ignore lint/suspicious/noExplicitAny: minimal mock of the HTMLRewriter Element interface for this test.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- minimal mock of the HTMLRewriter Element interface for this test.
       makeElement({ rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Roboto" }) as any,
     );
     await handler.element(
-      // biome-ignore lint/suspicious/noExplicitAny: minimal mock of the HTMLRewriter Element interface for this test.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- minimal mock of the HTMLRewriter Element interface for this test.
       makeElement({ rel: "stylesheet", href: "https://cdn.example.com/css2?family=OpenSans" }) as any,
     );
 

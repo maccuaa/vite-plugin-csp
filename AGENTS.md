@@ -18,7 +18,7 @@ This is a monorepo containing packages for adding Content Security Policy (CSP) 
 - **Build Tool**: Vite 8.x
 - **Language**: TypeScript
 - **Testing**: Bun test runner + Playwright for E2E tests
-- **Linting**: Biome (lint only)
+- **Linting**: `bun lint` (Bun's built-in linter)
 - **Formatting**: `bun fmt` (Bun's built-in formatter)
 - **Package Manager**: Bun (uses `bun.lock`)
 
@@ -183,7 +183,7 @@ Automatically detects and adds appropriate CSP directives for Google Fonts.
 
 ## Code Quality
 
-- **Linter**: Biome (configured in `biome.json`). Its formatter, import sorting and HTML linting are disabled
+- **Linter**: `bun lint`, configured in the `[lint]` section of `bunfig.toml`: Bun's default rules plus the equivalents of Biome's recommended rules, which it replaced. It lints JavaScript and TypeScript only. Suppress a finding with `// eslint-disable-next-line <rule> -- <reason>`
 - **Formatter**: `bun fmt`, configured in the `[fmt]` section of `bunfig.toml`. It formats every supported file type (TypeScript, JSON, Markdown, HTML, YAML, TOML), sorts imports, and skips ignored files and the `CHANGELOG.md` files that release-please generates
   - Known issue: Bun's Markdown formatter drops the `?` from `{ a? }` in code fences ([oven-sh/bun#47744](https://github.com/oven-sh/bun/issues/47744)). Wrap such a block in `<!-- prettier-ignore -->`
 - **Type Checking**: Bun's built-in type checker, run by `dts: true` in the `Bun.build` call of `scripts/build.ts` (the same as `bun check`). There is no `typescript` dependency. For a quick check, run `bun check -p packages/vite-bun`
@@ -195,7 +195,7 @@ Automatically detects and adds appropriate CSP directives for Google Fonts.
 Dependencies are pinned to exact versions in the `package.json` of each workspace that uses them. Bun workspace catalogs are not used because Renovate doesn't support them, so the versions went stale.
 
 - **Updating versions**: Renovate opens the PRs. To update by hand, change the version in every `package.json` that lists the dependency (for example `vite` is in the root and in `packages/vite-bun`) and run `bun install`
-- **Bun version**: Pinned by `packageManager` in the root `package.json`. CI reads it through `oven-sh/setup-bun` and Renovate keeps it up to date. Use the same version locally, because the type checker and the formatter are built into Bun and change between releases
+- **Bun version**: Pinned by `packageManager` in the root `package.json`. CI reads it through `oven-sh/setup-bun` and Renovate keeps it up to date. Use the same version locally, because the type checker, the linter and the formatter are built into Bun and change between releases
 
 ## Publishing
 

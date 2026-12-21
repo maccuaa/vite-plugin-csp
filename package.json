@@ -15,13 +15,12 @@
     "clean": "bun scripts/clean.ts",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
-    "lint": "biome ci .",
+    "lint": "bun lint --no-script",
     "test": "bun test ./test/*.test.ts",
     "e2e": "bunx playwright test"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.6",
-    "@biomejs/biome": "2.6.11",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@playwright/test": "1.66.1",

@@ -20,7 +20,7 @@ describe("getFileContents (via ScriptHandler)", () => {
   });
 
   test("does not set an integrity attribute when the remote fetch returns a non-ok status", async () => {
-    // biome-ignore lint/suspicious/noExplicitAny: minimal fetch mock for this test.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- minimal fetch mock for this test.
     globalThis.fetch = mock(async () => new Response("Not Found", { status: 404 })) as any;
 
     const config = { base: "", outDir: "", root: "." };
@@ -28,14 +28,14 @@ describe("getFileContents (via ScriptHandler)", () => {
 
     const element = makeElement({ src: "https://example.com/missing.js" });
 
-    // biome-ignore lint/suspicious/noExplicitAny: minimal mock of the HTMLRewriter Element interface for this test.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- minimal mock of the HTMLRewriter Element interface for this test.
     await handler.element(element as any);
 
     expect(element.getAttribute("integrity")).toBeNull();
   });
 
   test("still sets an integrity attribute when the remote fetch succeeds", async () => {
-    // biome-ignore lint/suspicious/noExplicitAny: minimal fetch mock for this test.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- minimal fetch mock for this test.
     globalThis.fetch = mock(async () => new Response("console.log('ok')", { status: 200 })) as any;
 
     const config = { base: "", outDir: "", root: "." };
@@ -43,7 +43,7 @@ describe("getFileContents (via ScriptHandler)", () => {
 
     const element = makeElement({ src: "https://example.com/present.js" });
 
-    // biome-ignore lint/suspicious/noExplicitAny: minimal mock of the HTMLRewriter Element interface for this test.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- minimal mock of the HTMLRewriter Element interface for this test.
     await handler.element(element as any);
 
     expect(element.getAttribute("integrity")).toStartWith("sha256-");
