@@ -26,7 +26,6 @@
     "@commitlint/config-conventional": "21.3.0",
     "@playwright/test": "1.66.1",
     "@tsconfig/bun": "1.0.12",
-    "bun-dts": "0.1.70",
     "publint": "0.3.25",
     "vite": "8.4.4"
   }
