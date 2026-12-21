@@ -1,7 +1,6 @@
 import { resolve } from "node:path";
 
 import { $, Glob } from "bun";
-import { dts } from "bun-dts";
 
 const rootDir = resolve(__dirname, "..");
 
@@ -30,9 +29,11 @@ for (const target of ["vite-bun", "cli-bun"]) {
     outdir: distDir,
     target: "bun",
     external,
-    check: true,
-    plugins: [dts({ cwd: baseDir, resolve: ["shared/types"] })],
+    dts: true,
   });
+
+  // `dts` also writes index.aot.ts, for `bun compile`, and Bun can't skip it yet (oven-sh/bun#51167).
+  await $`rm -f dist/index.aot.ts`;
 
   console.info("🧾", "Checking type declarations are self-contained...");
 
