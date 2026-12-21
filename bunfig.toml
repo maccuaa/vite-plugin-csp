@@ -105,6 +105,24 @@ ignorePatterns = ["**/CHANGELOG.md"]
 "unicorn/no-instanceof-array" = "warn" # useIsArray
 "unicorn/no-thenable" = "error" # noThenProperty
 
+# Off in TypeScript files by default because the type checker reports them; kept because
+# CI doesn't type-check every file, and Biome checked them everywhere
+"constructor-super" = "error" # noInvalidConstructorSuper; Bun default: ts: off, js: error, tsx: off
+"getter-return" = "error" # useGetterReturn; Bun default: ts: off, js: error, tsx: off
+"no-class-assign" = "error" # noClassAssign; Bun default: ts: off, js: error, tsx: off
+"no-const-assign" = "error" # noConstAssign; Bun default: ts: off, js: error, tsx: off
+"no-dupe-args" = "error" # noDuplicateParameters; Bun default: ts: off, js: error, tsx: off
+"no-dupe-class-members" = "error" # noDuplicateClassMembers; Bun default: ts: off, js: error, tsx: off
+"no-dupe-keys" = "error" # noDuplicateObjectKeys; Bun default: ts: off, js: error, tsx: off
+"no-func-assign" = "error" # noFunctionAssign; Bun default: ts: off, js: error, tsx: off
+"no-import-assign" = "error" # noImportAssign; Bun default: ts: off, js: error, tsx: off
+"no-new-native-nonconstructor" = "error" # noInvalidBuiltinInstantiation; Bun default: ts: off, js: error, tsx: off
+"no-obj-calls" = "error" # noGlobalObjectCalls; Bun default: ts: off, js: error, tsx: off
+"no-setter-return" = "error" # noSetterReturn; Bun default: ts: off, js: warn, tsx: off
+"no-this-before-super" = "error" # noUnreachableSuper; Bun default: ts: off, js: error, tsx: off
+"no-unsafe-negation" = "error" # noUnsafeNegation; Bun default: ts: off, js: error, tsx: off
+"no-with" = "error" # noWith; Bun default: ts: off, js: warn, tsx: off
+
 # Off in TypeScript files by default, but tsc doesn't fail on unreachable code
 "no-unreachable" = "error" # noUnreachable; Bun default: ts: off, js: warn, tsx: off
 
