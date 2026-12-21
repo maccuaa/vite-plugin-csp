@@ -8,7 +8,7 @@
       "bump-patch-for-minor-pre-major": false,
       "draft": false,
       "prerelease": false,
-      "additional-paths": ["packages/shared"]
+      "additional-paths": ["packages/shared", "scripts"]
     },
     "packages/vite-bun": {
       "release-type": "node",
@@ -16,7 +16,7 @@
       "bump-patch-for-minor-pre-major": false,
       "draft": false,
       "prerelease": false,
-      "additional-paths": ["packages/shared"]
+      "additional-paths": ["packages/shared", "scripts"]
     }
   },
   "$schema": "https://raw.githubusercontent.com/stan-stately/release-please/ac309f0b74f5302eee2acda68808446a4491a813/schemas/config.json"
