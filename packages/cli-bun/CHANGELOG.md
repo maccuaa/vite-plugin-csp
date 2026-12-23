@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/maccuaa/vite-plugin-csp/compare/csp-bun-cli-v2.2.1...csp-bun-cli-v2.3.0) (2026-12-23)
+
+
+### Features
+
+* generate type declarations with Bun.build's dts option ([d1dfe76](https://github.com/maccuaa/vite-plugin-csp/commit/d1dfe7602d22da779689ce11a65a0705a8c6d94c))
+
 ## [2.2.1](https://github.com/maccuaa/vite-plugin-csp/compare/csp-bun-cli-v2.2.0...csp-bun-cli-v2.2.1) (2026-11-02)
 
 
