@@ -5,6 +5,4 @@ export abstract class Hasher {
   abstract digest: () => string;
 }
 
-export interface HasherContructor {
-  new (algorithm: HashAlgorithm): Hasher;
-}
+export type HasherContructor = new (algorithm: HashAlgorithm) => Hasher;

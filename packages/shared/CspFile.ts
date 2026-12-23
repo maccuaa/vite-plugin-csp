@@ -3,6 +3,4 @@ export abstract class CspFile {
   abstract write: (contents: string) => Promise<unknown>;
 }
 
-export interface CspFileContructor {
-  new (path: string): CspFile;
-}
+export type CspFileContructor = new (path: string) => CspFile;
