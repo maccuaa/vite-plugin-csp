@@ -20,10 +20,6 @@ jobs:
           node-version: "lts/*"
           registry-url: "https://registry.npmjs.org"
       - run: bun i --frozen-lockfile
-      - run: bun run build
-      - run: bun run lint
-      - run: bun run format:check
-      - run: bun run build_fixtures
-      - run: bun run test
+      - run: bun run ci
       - run: bunx playwright install --with-deps chromium
       - run: bun run e2e

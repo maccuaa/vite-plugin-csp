@@ -80,7 +80,13 @@ bun run lint
 bun run format
 
 # Check formatting without writing
-bun run format:check
+bun run format --check
+
+# Apply lint fixes, then format
+bun run fix
+
+# Everything CI checks before the E2E tests: build, lint, formatting, fixtures, unit tests
+bun run ci
 
 # Run unit tests
 bun test
@@ -154,7 +160,7 @@ Automatically detects and adds appropriate CSP directives for Google Fonts.
 1. Consider if it belongs in `shared/`, `vite-bun/`, or `cli-bun/`
 2. Add corresponding tests in `test/` directory
 3. Update relevant README.md files
-4. Run `bun run lint` and `bun run format` before committing
+4. Run `bun run fix` and `bun run ci` before committing
 
 ### Modifying HTML Processing
 

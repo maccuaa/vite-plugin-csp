@@ -14,9 +14,10 @@
     "build_fixtures": "bun scripts/fixtures.ts",
     "clean": "bun scripts/clean.ts",
     "format": "bun fmt",
-    "format:check": "bun fmt --check",
     "lint": "bun lint --no-script",
     "test": "bun test ./test/*.test.ts",
+    "fix": "bun run lint --fix && bun run format",
+    "ci": "bun run build && bun run lint && bun run format --check && bun run build_fixtures && bun run test",
     "e2e": "bunx playwright test"
   },
   "devDependencies": {
