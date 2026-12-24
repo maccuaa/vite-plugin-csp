@@ -27,6 +27,6 @@
     "@playwright/test": "1.66.1",
     "@tsconfig/bun": "1.0.12",
     "publint": "0.3.25",
-    "vite": "8.4.4"
+    "vite": "8.4.5"
   }
 }
